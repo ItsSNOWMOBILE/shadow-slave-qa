@@ -1,0 +1,23 @@
+--- Debug State ---
+Alias map keys: ['inch', 'inches', '"', 'ft', 'foot', 'feet', "'", 'yd', 'yard', 'yards']
+Unit Pattern: (?P<value>
+            -?                                          # optional sign
+            (?:
+ ...
+--- Debug Results ---
+'5'11"': []
+'100F': []
+'30c': []
+'10 km': []
+'2023-01-01': []
+'12/25/2024': []
+'3/4/2000': []
+'192.168.1.1': []
+'I will be there in a bit': []
+'This is a lot of fun': []
+'He has a 9mm pistol': []
+'Look at that m go': []
+'g unit': []
+'1/2 cup': []
+'1/2 of the cake': []
+--- End Debug ---

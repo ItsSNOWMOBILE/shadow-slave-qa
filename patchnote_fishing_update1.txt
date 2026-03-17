@@ -1,0 +1,146 @@
+# 🎣 Fishing — Update 1
+
+A hefty update. New competitive systems, gear enchantments, balance improvements, and a bunch of quality-of-life.
+
+---
+
+## ─── NEW ── Gear Enchantments
+
+Spend coins to enchant your gear for permanent passive bonuses — with risk.
+
+Use `/fishing enchant` to open the enchantment panel. Pick a gear slot, pick a tier, and roll. Three tiers are available:
+
+```
+Minor  —  8,000 coins   65% success · 25% fail · 10% backfire
+Major  — 25,000 coins   65% success · 25% fail · 10% backfire
+Grand  — 60,000 coins   65% success · 25% fail · 10% backfire
+```
+
+**Slots:** Rod · Reel · Line · Hook · Vest
+
+**Bonus types** (random on success):
+- **XP Surge** — +% XP per catch
+- **Lucky Haul** — +% coin value per catch
+- **Attunement** — +% rare fish chance
+- **Swift Cast** — reduced cast cooldown
+
+**Outcomes:**
+- ✅ **Success** — enchant applied, coins spent
+- ❌ **Fail** — coins lost, slot unchanged
+- 💥 **Backfire** — coins lost *and* existing enchant on that slot destroyed
+
+Enchants stack with all existing gear bonuses.
+
+---
+
+## ─── NEW ── Fish of the Day
+
+Every day, one fish is randomly chosen as the **Fish of the Day** — always rare tier or better.
+
+If you catch today's fish, you get **3× XP and coins** on that cast. The bonus shows as a callout in your catch card. Resets at midnight.
+
+---
+
+## ─── NEW ── 1v1 Challenges
+
+Challenge another fisher to a head-to-head duel with coins on the line.
+
+```
+/fishing challenge @user <coins>
+```
+
+- Both players stake the same amount — coins are escrowed immediately
+- The challenged player has **10 minutes** to accept or decline
+- Once accepted: each player's next **3 casts** count toward the duel
+- Highest **total weight** across 3 casts wins the pot
+- Draw splits the pot
+
+No extra commands needed during the duel — just use `/fish` normally. Your catch card will show which challenge cast it was.
+
+---
+
+## ─── NEW ── Fishing Tournaments
+
+Staff can run server-wide timed tournaments.
+
+```
+/fishing tournament start [duration_mins] [reward_coins]
+/fishing tournament status
+/fishing tournament end
+```
+
+Every catch during an active tournament earns points based on tier:
+
+```
+Common: 1 pt · Uncommon: 3 pts · Rare: 8 pts
+Epic: 20 pts · Legendary: 50 pts · Mythic: 150 pts
+```
+
+Tournament ends automatically when time runs out. Top scorer takes the prize.
+
+---
+
+## ─── NEW ── Crew Wars
+
+Weekly crew XP competition. Every catch by any crew member contributes XP to this week's tally.
+
+```
+/fishing crew wars   — View this week's crew XP leaderboard
+```
+
+Resets every Monday.
+
+---
+
+## ─── NEW ── Hall of Records
+
+See the server's best catch by weight for every fish species.
+
+```
+/fishing records
+```
+
+Records are broken through normal fishing — any personal best that beats the server record sets a new one. Paginated by tier.
+
+---
+
+## Changes
+
+**Prestige cost now scales**
+Prestiging costs more the higher your prestige rank is.
+
+```
+Prestige 0 → 1:  25,000 coins
+Prestige 1 → 2:  50,000 coins
+Prestige 2 → 3:  75,000 coins
+            … and so on
+```
+
+**Expedition rewards buffed (~10-15×)**
+Expeditions were undertuned relative to active fishing. Rewards have been significantly increased across all routes and durations. The Abyss Route is now genuinely worth running.
+
+**Boss loot buffed**
+```
+Saltjaw the Ancient  — up to 4,000 coins
+The Kraken           — up to 30,000 coins
+Void Leviathan       — up to 150,000 coins
+```
+
+**Consumable prices raised**
+High-end baits, lures, and buffs now cost more — reflecting their actual value at end-game.
+
+**XP multiplier cap added**
+Stacked XP multipliers (rod × vest × prestige × enchants × buffs) are now capped at **5×** total. This prevents multiplicative stacking from making re-leveling after prestige trivial.
+
+**Common fish accessibility**
+All 15 common fish are now catchable from the first two zones (Novice Pond and River Delta), so new players can fill the common tier of the codex without needing a boat.
+
+**Codex tier completion rewards**
+Discovering every fish in a tier now awards a one-time bonus: coins, XP, and a badge. Completing all 60 species unlocks the **True Angler** title and a large payout. Completions are announced to the channel.
+
+**`/fish` now pings you**
+Your catch result pings you so it's highlighted in your notification feed — especially useful in busy channels.
+
+---
+
+-# Questions? Use /fishing guide for a full mechanics breakdown.

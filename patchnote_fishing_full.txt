@@ -1,0 +1,170 @@
+# 🎣 Fishing — Full Release Notes
+
+The fishing system is live. Here's everything that's in it.
+For a full breakdown of mechanics, check the guide: **#fishing-guide**
+
+---
+
+## Getting Started
+
+Use `/fish` to cast your line. That's it. Everything else builds from there.
+
+- You earn **XP** and **coins** on every catch
+- XP levels you up (max level 100), unlocking new zones and gear
+- Coins are spent in the shop on better equipment
+- Better gear = better catch rates, rarer fish, more coins
+
+---
+
+## Commands
+
+```
+/fishing fish          — Cast your line
+/fishing profile       — Your stats, level, XP, prestige, and achievements
+/fishing shop          — Buy rods, reels, hooks, bait, lures, and more
+/fishing inventory     — View your equipped gear and bag
+/fishing codex         — Encyclopedia of every fish (discovered and undiscovered)
+/fishing leaderboard   — Top fishers on the server
+
+/fishing expedition          — Send your boat on a passive voyage
+/fishing quests              — Your 3 daily quests
+
+/fishing crew info           — View your crew
+/fishing crew create         — Found a new crew
+/fishing crew join           — Join a crew by name
+/fishing crew leave          — Leave your crew
+/fishing crew disband        — Disband your crew (captain only)
+/fishing crew leaderboard    — Top crews by XP
+```
+
+---
+
+## Gear
+
+Gear is bought from `/fishing shop` and equipped automatically. Each slot affects different things:
+
+| Slot | What it does |
+|---|---|
+| **Rod** | Base catch chance and XP multiplier |
+| **Reel** | Reduces cooldown between casts |
+| **Line** | Affects weight/size of catches |
+| **Hook** | Improves rare fish pull rate |
+| **Tackle Box** | Increases bait slot capacity |
+| **Vest** | Passive bonuses (coins, XP) |
+| **Boat** | Unlocks boat-required zones and expeditions |
+
+Consumables — **bait**, **lures**, and **buffs** — go in your bag and activate when used. They're single-use with varying durations and effects.
+
+---
+
+## Zones
+
+There are **12 fishing zones**, each unlocking at a different level. Higher zones have better fish but no common tier to pad out your catches.
+
+```
+Novice Pond         — Lv. 1     (no boat)
+River Delta         — Lv. 5     (no boat)
+Shallow Reef        — Lv. 10    (Rowboat)
+NQSC Reservoir      — Lv. 15    (no boat)
+Coastal Cliffs      — Lv. 20    (Rowboat)
+Storm Bay           — Lv. 25    (Rowboat)
+Dreamscape Lake     — Lv. 30    (Fishing Vessel)
+Ancient River       — Lv. 35    (Fishing Vessel)
+Forgotten Shore     — Lv. 40    (Fishing Vessel)
+Abyssal Trench      — Lv. 45    (Shadow Galleon)
+Void Rift           — Lv. 50    (Shadow Galleon)
+The Nameless Deep   — Lv. 60    (Shadow Galleon) — Prestige 1 required
+```
+
+---
+
+## Fish Tiers
+
+Every fish belongs to one of six tiers. Rarer tiers give more XP, more coins, and are harder to find.
+
+```
+⬜ Common      — Everywhere, low value, fast XP early on
+🟩 Uncommon    — Reliable mid-game income
+🟦 Rare        — Worth hunting. Decent zones required.
+🟪 Epic        — High-level zones, strong gear recommended
+🟨 Legendary   — End-game tier. Significant coins and XP.
+🟥 Mythic      — The Nameless Deep only. Extremely rare.
+```
+
+There are **60+ fish** in total across all zones. The Codex tracks which ones you've found.
+
+---
+
+## Prestige
+
+Once you hit level 100 you can prestige. This resets your level but carries over your gear, codex, and achievements — and unlocks **The Nameless Deep**, the only zone with mythic-exclusive fish.
+
+---
+
+## ─── NEW ── Expeditions
+
+Send your boat on a voyage and collect the loot when you get back. No casting required.
+
+**3 routes, 3 durations each:**
+
+```
+Coastal Waters     2h / 6h / 12h    — Common to Rare fish, basic coin/XP
+Open Sea           2h / 6h / 12h    — Uncommon to Epic, better returns
+Abyss Route        2h / 6h / 12h    — Epic to Mythic, best loot in the game
+```
+
+- Longer voyages return more fish and better loot
+- Boat tier determines which routes you can access
+- Some items drop **exclusively from expeditions** and can't be found by casting
+- Use `/fishing expedition` to launch or collect
+
+---
+
+## ─── NEW ── Sea Bosses
+
+Rarely, while casting with `/fish`, a boss will surface. Everyone in the same zone can join the fight. Hit it hard enough before time runs out and split the loot.
+
+> <:boss_saltjaw:1477873533756506142> **Saltjaw the Ancient** — `120 HP` · Solo-able · Coastal zones · 5 min
+> <:boss_kraken:1477873534586982463> **The Kraken** — `280 HP` · 2+ players · Deep zones · 7 min
+> <:boss_leviathan:1477873536159842474> **Void Leviathan** — `500 HP` · 3+ players · Endgame zones only · 10 min
+
+Your damage is based on your rod tier, hook tier, and prestige. Loot is split by damage dealt.
+
+---
+
+## ─── NEW ── Fishing Crews
+
+Form a permanent crew of up to **10 members**. Every catch by any crew member earns the crew XP. Crew XP levels the crew up to **Lv. 20**, unlocking perks that apply to everyone.
+
+```
+Lv.  3  → Bonus catch chance
+Lv.  5  → Rare fish rate up
+Lv.  8  → Coin bonus
+Lv. 10  → XP bonus
+Lv. 15  → Epic fish rate up
+Lv. 20  → Legendary fish rate up
+```
+
+Use `/fishing crew leaderboard` to see the top crews on the server.
+
+---
+
+## ─── NEW ── Daily Quests
+
+Three quests refresh every day at midnight. Complete all three to keep your streak going.
+
+- Quest types: catch targets, specific tiers, specific zones, weight records, expedition completions, boss participation
+- Streaks reward bonus coins and XP and count toward achievements
+- Use `/fishing quests` to view and claim
+
+---
+
+## Achievements & Titles
+
+Achievements are earned through milestones — first catches, zone exploration, boss kills, crew progression, quest streaks, and more. Some unlock **titles** that display on your profile.
+
+Full list available in /fishing guide.
+
+---
+
+-# Questions? Check /fishing guide first — it covers mechanics, zones, and gear in detail.

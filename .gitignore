@@ -1,0 +1,58 @@
+
+# Secrets & credentials
+.env
+config.json
+.vscode/sftp.json
+.devdbrc
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.local/
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+data/
+
+# VSCode
+.vscode/
+.VSCodeCounter/
+
+# Browser profiles
+profiles/
+
+# Binary assets
+*.ttf
+*.png
+
+# Caches & local tooling
+.cache/
+.BHCache/
+.local/
+*.log
+
+# Claude Code session data
+.claude/
+
+# Generated / local-only files
+transcripts/
+chapterlist.html
+Python.Version
+
+# Media & fonts
+*.otf
+*.ttf
+*.jpg
+*.jpeg
+*.gif
+*.mp3
+*.mp4
+*.wav
+*.webm
+
+# OS
+.DS_Store
+Thumbs.db

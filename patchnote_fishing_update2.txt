@@ -1,0 +1,144 @@
+# 🎣 Fishing — Update 2
+
+Durability, weather, night fishing, catch history, and a zone rework. Gear now wears down, the world has conditions, and experienced anglers have new things to think about.
+
+---
+
+## ─── NEW ── Rod Durability
+
+Rods now wear down with use. Every cast drains durability — heavier fish wear the rod faster.
+
+```
+Common / Uncommon  —  −1 durability
+Rare               —  −2 durability
+Epic               —  −3 durability
+Legendary          —  −4 durability
+Mythic             —  −6 durability
+Escaped cast       —  −1 durability (always)
+```
+
+Your rod's durability bar appears on every catch card:
+
+```
+🎣 Rod   🟦🟦🟦🟦🟦🟦⬛⬛⬛⬛   60/100
+```
+
+🟦 Healthy · 🟨 Worn · 🟥 Critical · ⬛ Empty / 💔 **BROKEN**
+
+A broken rod still works but loses its XP bonus — treat it as a bare stick until repaired.
+
+**Repair costs scale with rod tier.** Cheap rods are cheap to fix; end-game rods are not.
+
+```
+/fishing repair
+```
+
+Opens the repair panel showing current durability and exact cost. Confirm to restore the rod to full health. A fully broken Angler's Legacy costs roughly 74,000 coins to repair — plan accordingly.
+
+---
+
+## ─── NEW ── Escape Penalty
+
+Fish that get away now cost you coins. The penalty scales with your wealth so it bites at any stage of the game.
+
+```
+Penalty = max(tier floor, 2% of current coins)
+
+Tier floors:
+Common:    5 coins
+Uncommon:  15 coins
+Rare:      40 coins
+Epic:      100 coins
+Legendary: 300 coins
+Mythic:    800 coins
+```
+
+The penalty is shown on your catch card when a fish escapes. Hot streak resets as before.
+
+---
+
+## ─── NEW ── Night Fishing
+
+Cast between **midnight and 5:00 AM UTC** for a flat bonus on every successful catch.
+
+```
+🌙 Night Fishing  +20% XP & Coins
+```
+
+The bonus shows as a callout on your catch card. Stacks with Fish of the Day and weather.
+
+---
+
+## ─── NEW ── Weather
+
+Each server has a live weather state that randomly changes every **4–8 hours**. Weather modifies XP, coins, or catch weight for everyone fishing in that server.
+
+```
+☀️ Clear Skies  —  No modifiers
+⛈️ Stormy Seas  —  +25% coins  ·  +15% weight
+🌫️ Dense Fog    —  +20% XP
+🌕 Moonlit      —  +10% XP  ·  +15% coins
+🌡️ Heatwave     —  +20% weight  ·  −20% coins
+❄️ Blizzard     —  +30% XP  ·  −10% weight
+```
+
+Weather modifiers are applied after all other multipliers. The current state and its effect appear as a callout on your catch card whenever a modifier is active.
+
+```
+/fishing weather   — Check current weather and time until it changes
+```
+
+---
+
+## ─── NEW ── Catch History
+
+```
+/fishing history
+```
+
+Shows your last 15 catches in a paginated list — fish name, weight, XP, coins, zone, and relative time. Escaped casts are included. Useful for reviewing a session or confirming that record catch actually happened.
+
+---
+
+## ─── NEW ── Zone Rework
+
+The zone progression has been rebalanced. Mythic fish now bleed in gradually from **level 30** rather than appearing as a wall at level 40. Void Rift no longer locks out all lower tiers.
+
+```
+Dreamscape Lake  (Lv 30)  — rare 35%  · epic 40%  · legendary 22%  · mythic  3%
+Ancient River    (Lv 35)  — rare 18%  · epic 43%  · legendary 30%  · mythic  9%
+Forgotten Shore  (Lv 40)  — epic 28%  · legendary 47%             · mythic 25%
+Abyssal Trench   (Lv 45)  — epic 12%  · legendary 45%             · mythic 43%
+Void Rift        (Lv 50)  — epic 12%  · legendary 50%             · mythic 38%
+```
+
+Void Rift now contains three epic species — Void Serpent, Nightmare Shark, and Shadow Leviathan Young — alongside its legendary and mythic pool. The jump from Abyssal Trench to Void Rift is a step up, not a cliff.
+
+---
+
+## Changes
+
+**XP curve steepened**
+The level XP formula exponent has been raised from 1.6 to 2.0. Mid and late levels now require significantly more XP, making prestige feel like a genuine reset rather than a formality.
+
+**Leaderboard accounts for prestige**
+The XP leaderboard now ranks by effective progression — `prestige × max level XP + current XP` — so a Prestige 2 player at level 1 correctly outranks a Prestige 0 player at level 99. Badges show `P{n} Lv. {x}`.
+
+**Zone sanity check**
+If you somehow end up in a zone above your current level (for example, immediately after a prestige reset), the game will silently move you back to Novice Pond and notify you. Your cast still happens — from Novice Pond.
+
+**Repair cost scales with rod tier**
+The base repair percentage scales as `25% + tier × 7%`. A Tier 1 rod costs ~32% of its price to fully repair. A Tier 7 Angler's Legacy costs ~74%. Owning end-game rods has ongoing upkeep costs.
+
+**Crew Spirit buff now usable**
+`buff_crew_spirit` now correctly appears in `/fishing use` autocomplete and applies its effect. It was previously invisible due to being stored in the Crew Shop rather than the standard buff list.
+
+**Cooldown message is now ephemeral**
+The "Your line is still settling" response was not reliably ephemeral. Fixed by moving the cooldown check before the interaction defer, so it can use a direct ephemeral response instead of a followup.
+
+**`/fishing zones` and `/fishing shop` are ephemeral**
+Both commands now send ephemeral responses to keep the channel clean.
+
+---
+
+-# Questions? Use /fishing guide for a full mechanics breakdown.

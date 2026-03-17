@@ -1,0 +1,133 @@
+```
+╔══════════════════════════════════════════╗
+║       🎣  THE FISHING UPDATE  🎣        ║
+║           Patch 2.0 — The Deep           ║
+╚══════════════════════════════════════════╝
+```
+
+# 🌊 The Deep — Major Fishing Update
+
+> *The sea is no longer a quiet place. Something ancient stirs in the depths, crews are forming on the docks, and captains are charting routes to waters no one has dared return from.*
+
+The fishing system has received its biggest expansion yet. Three entirely new gameplay pillars have been added — sail on **Expeditions**, fight **Sea Bosses** with your friends, and build a **Fishing Crew** to dominate the leaderboards. Daily Quests keep the grind rewarding every single day.
+
+---
+
+## ⚓ Expeditions
+
+Send your boat on a passive voyage while you do anything else. Come back and collect your haul.
+
+- **3 routes** — each with increasing danger and reward
+  - `Coastal Waters` — Short trips, safe returns
+  - `Open Sea` — Longer voyages, rarer catches
+  - `Abyss Route` — Endgame only. Not everything that goes down comes back up.
+- **3 durations per route** — 2h, 6h, or 12h
+- Loot scales with route depth and boat tier
+- Rare expedition-exclusive drops can only be found this way
+- Higher-tier boats unlock deeper routes
+
+```
+/fishing expedition
+```
+
+---
+
+## 🦈 Boss Encounters
+
+While casting with `/fish`, there is now a chance a **Sea Boss** erupts from the water. All nearby anglers can join the fight. Deal damage, survive the onslaught, and split the loot proportionally.
+
+Three bosses lurk in the depths:
+
+> ### <:boss_saltjaw:1477873533756506142> Saltjaw the Ancient
+> *A prehistoric shark scarred by a thousand battles. Its teeth are the size of swords.*
+> `120 HP` · Solo-able · Spawns in coastal & reef zones · 5 min window
+
+> ### <:boss_kraken:1477873534586982463> The Kraken
+> *A many-armed nightmare that rises from the trench. Ink blackens the sea for miles.*
+> `280 HP` · Requires 2+ anglers · Spawns in deeper zones · 7 min window
+
+> ### <:boss_leviathan:1477873536159842474> Void Leviathan
+> *A creature older than the sea itself. Reality bends around its body. Its eyes are dead stars.*
+> `500 HP` · Requires 3+ anglers · Endgame zones only · 10 min window
+
+**Damage** is determined by your rod tier, hook tier, and prestige level. Loot is distributed by damage share — the harder you hit, the more you earn.
+
+---
+
+## 🏴‍☠️ Fishing Crews
+
+Form a permanent crew with up to **10 members**. Every catch any crew member lands earns the crew XP. Level your crew up to **Level 20** to unlock passive perks that benefit every member.
+
+- `/fishing crew create` — Found a new crew *(you become captain)*
+- `/fishing crew join` — Join an existing crew by name
+- `/fishing crew info` — View your crew's level, members, and active perks
+- `/fishing crew leave` — Leave your current crew
+- `/fishing crew disband` — Disband the crew *(captain only)*
+- `/fishing crew leaderboard` — Top 10 crews ranked by total XP
+
+### Crew Perks
+Perks unlock automatically as your crew levels up, benefitting all members passively.
+
+```
+Lv. 3  → Bonus Catch Chance
+Lv. 5  → Rare Fish Rate Up
+Lv. 8  → Coin Bonus
+Lv. 10 → XP Bonus
+Lv. 15 → Epic Fish Rate Up
+Lv. 20 → Legendary Fish Rate Up
+```
+
+---
+
+## 📋 Daily Quests
+
+Three quests are assigned to you every day at midnight. Complete them for coins, XP, and quest streak bonuses.
+
+- Quest types include: catch counts, specific tiers, specific zones, weight targets, expedition completions, and boss participations
+- Complete all 3 in a day to maintain your **streak**
+- Streaks unlock milestone rewards and achievements
+
+```
+/fishing quests
+```
+
+---
+
+## 🏆 New Achievements
+
+| Achievement | How to Earn |
+|---|---|
+| `🧭 Expedition Rookie` | Complete your first expedition |
+| `⚓ Expedition Master` | Complete 50 expeditions |
+| `🌊 Deep Voyager` | Complete an Abyss route expedition |
+| `⚔️ Boss Slayer` | Defeat any sea boss |
+| `🌌 Leviathan Hunter` | Defeat the Void Leviathan |
+| `🦈 Solo Hunter` | Defeat a boss alone |
+| `🏴‍☠️ Crew Founder` | Create a fishing crew |
+| `🪝 Crew Veteran` | Reach crew level 10 |
+| `🔥 Quest Streak` | Maintain a 7-day quest streak |
+| `✅ Completionist` | Complete every quest type at least once |
+
+---
+
+## 🎖️ New Titles
+
+```
+Sea Captain     — Awarded for completing 25 expeditions
+Beast Slayer    — Awarded for defeating all 3 boss types
+Crew Captain    — Awarded for founding and reaching crew Lv. 10
+Questmaster     — Awarded for a 30-day quest streak
+```
+
+---
+
+## 🔧 Fixes & Improvements
+
+- Fixed `/fishing inventory` crashing with a *"maximum children exceeded"* error for players with full gear and large bags
+- Fixed a rare bug where staff permission checks returned incorrect results
+- Crew commands are now proper sub-subcommands (`/fishing crew create` instead of `/fishing crew_create`)
+- All three sea bosses now display their custom pixel art sprites in fight cards
+
+---
+
+-# 🎣 Cast deep. The sea doesn't forgive the idle.

@@ -1,0 +1,6 @@
+discord.py>=2.0.0
+function-cooldowns
+humanfriendly
+PyGithub
+pytest
+openpyxl

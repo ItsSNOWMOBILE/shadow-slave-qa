@@ -1,0 +1,9 @@
+{
+    "enabled": true,
+    "threshold": 0.7,
+    "log_channel_id": 1310801167764160602,
+    "action": "none",
+    "nsfw_role_id": null,
+    "dm_user": false,
+    "dm_message": "Your profile picture was flagged as inappropriate. Please consider changing it."
+}

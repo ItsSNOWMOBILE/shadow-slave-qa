@@ -1,0 +1,423 @@
+================================================================================
+  FISHING SYSTEM — PIXEL ART SPRITE PROMPTS
+  The Spell Bot
+================================================================================
+
+HOW TO USE
+----------
+Every prompt below is meant to be used WITH the base prefix and negative prompt
+listed in the next section. Paste base prefix + prompt into your generator.
+
+Recommended output size: 64x64 px (native pixel art resolution)
+Upscale to: 128x128 or 256x256 for Discord emoji upload (Discord downscales fine)
+Format: PNG with transparent background
+
+Recommended canvas: square, sprite centered, facing RIGHT for fish
+
+
+================================================================================
+  BASE PROMPT PREFIX
+  (paste this before EVERY prompt below)
+================================================================================
+
+pixel art, RPG game icon, 64x64, transparent background, black outline,
+retro 16-bit game sprite, clean sharp pixels, no anti-aliasing, no dithering,
+no text, no watermark, centered composition, single item on transparent background,
+game asset sprite sheet style, vibrant colors
+
+
+================================================================================
+  NEGATIVE PROMPT
+  (apply this to every generation)
+================================================================================
+
+blurry, photorealistic, 3D render, gradient background, watermark, text, labels,
+anti-aliasing, noise, jpeg artifacts, low quality, background scenery, shadows,
+multiple items, border frame, realistic shading, smooth gradients, painting style
+
+
+================================================================================
+  FISH — COMMON TIER  (pale grey border/label in UI)
+  Style note: bright, simple, cheerful colors. Recognizable real-world fish.
+================================================================================
+
+minnow          | tiny silver freshwater fish, small fins, pale belly, simple shape, facing right
+perch           | green striped freshwater fish, spiky dorsal fin, orange lower fins, medium body
+bluegill        | round blue-green sunfish, faint vertical stripes, orange belly, small mouth
+roach           | silver slim fish, red-tinted fins, small scales, simple elegant shape
+dace            | slender silver river fish, forked tail, pale fins, streamlined body
+ruffe           | small speckled brownish fish, dual dorsal fins, slightly grumpy expression
+bream            | deep-bodied flat silver fish, small head, rounded fins, bronze sheen on scales
+tench           | dark olive green fish, small red eyes, thick rounded body, small fins
+chub            | silvery-green thick-bodied fish, large scales, slightly wide mouth, round tail
+gudgeon         | small brownish bottom-dweller fish, barbels on mouth, speckled pattern
+bleak           | very slim silver fish, almost translucent, tiny fins, bright white belly
+sprat           | tiny ocean schooling fish, silver-blue sheen, very slim, forked tail
+herring         | silvery blue-green fish, streamlined, subtle scale pattern, sleek body
+anchovy         | very small thin silver fish, dark stripe along side, simple clean shape
+sardine         | plump small silver fish, rounded belly, blue-green back, simple design
+
+
+================================================================================
+  FISH — UNCOMMON TIER  (green border/label in UI)
+  Style note: more detailed, slightly larger, more distinct coloring.
+================================================================================
+
+bass            | large-mouthed green bass fish, bold stripes, powerful body, fan-like dorsal fin
+pike            | long predatory freshwater fish, pointed snout, mottled green pattern, sharp teeth
+salmon          | large pink-silver salmon, hooked jaw, pink fleshy color, athletic build
+eel             | long dark brown eel, no fins visible, serpentine body, tiny eyes, smooth skin
+catfish         | dark grey catfish, long barbels around wide mouth, smooth scaleless skin, flat head
+carp             | large golden-brown fish, thick scales, fleshy lips, two small barbels, deep body
+young_sturgeon  | grey prehistoric-looking fish, rows of bony plates along body, pointed snout, bottom fin
+small_tuna      | dark blue-silver tuna, crescent tail, streamlined torpedo body, yellow finlets
+barracuda       | long silver predatory fish, sharp pointed teeth, sleek silver body, forked tail
+snapper         | red-orange ocean fish, large scales, distinctive profile, red fins
+grouper         | mottled brownish-red stocky ocean fish, big mouth, small eyes, thick body
+tarpon          | large silver athletic fish, upturned mouth, bright silver scales, large scales visible
+
+
+================================================================================
+  FISH — RARE TIER  (blue border/label in UI)
+  Style note: unusual, otherworldly colors. Glowing elements acceptable. More detailed.
+================================================================================
+
+golden_koi      | ornate golden koi fish, flowing decorative fins, gold and white scales, elegant curves, faint glow
+silver_salmon   | brilliant chrome silver salmon, mirror-like scales, slightly luminous, athletic build
+shadow_trout    | dark charcoal trout with faint purple shimmer on scales, glowing purple eye, shadow wisps
+phantom_eel     | semi-transparent dark blue eel, faint ghostly glow, slightly see-through body, wisps trailing
+crystal_bass    | bass fish made of translucent crystal, light refracting through body, ice blue color, gem-like
+iron_carp       | metallic dark grey carp, iron plate-like scales, heavy armored look, dull metal sheen
+thunder_pike    | electric blue pike, yellow lightning bolt pattern along body, crackling fin tips, charged aura
+crimson_sturgeon| deep red armored sturgeon, red bony plates, crimson glow on spine, ancient look
+deep_angler     | terrifying deep sea anglerfish, bioluminescent lure, huge teeth, dark body, glowing blue spots
+ancient_perch   | aged olive-gold perch, worn markings, faint golden aura, wise old fish look, rune-like scale marks
+storm_shark     | dark storm-cloud grey shark, white lightning bolt markings, crackling fins, intense eyes
+dream_salmon    | pastel iridescent salmon, shifting lavender-pink scales, dreamlike glow, trailing sparkles
+
+
+================================================================================
+  FISH — EPIC TIER  (purple border/label in UI)
+  Style note: dramatic, dark fantasy aesthetic. Glowing, shadowy, or elemental.
+================================================================================
+
+void_serpent    | long dark serpentine fish, deep purple void color, stars visible in body, glowing white eyes
+eclipse_tuna    | massive tuna, half black half white body split down middle, eclipse halo effect, dramatic
+lunar_marlin    | silver-white marlin, crescent moon markings, moonlight glow, pale blue fins, ethereal
+nightmare_shark | all-black shark, red glowing eyes, shadowy aura, teeth visible, darkness leaking from body
+spectral_eel    | ghostly pale eel, completely translucent body, glowing blue-white, floating ethereally
+ancient_dragon_carp | carp with dragon-like scaled armor, small horn nubs, fierce expression, gold and red scales
+abyssal_pike    | pike from the deep abyss, pitch black, bioluminescent spots, elongated fangs, horror aesthetic
+shadow_leviathan_young | small serpentine sea creature, dark shadowy scales, smoke trailing, red eyes, coiled pose
+storm_titan     | massive powerful fish silhouette, storm clouds in body, lightning inside, thunderhead aesthetic
+soul_catfish    | ethereal catfish, translucent glowing gold soul-like inner light, peaceful but eerie, spirit form
+
+
+================================================================================
+  FISH — LEGENDARY TIER  (gold border/label in UI)
+  Style note: awe-inspiring. Maximum detail for pixel art. These are showpieces.
+================================================================================
+
+leviathans_spawn    | massive young sea monster fish, serpentine, dark green, glowing yellow eyes, ancient runes on scales, dramatic
+void_whale          | enormous whale silhouette, deep void-purple, galaxy pattern inside body, stars visible through skin, awe-inspiring
+shadow_dragon_eel   | dragon-eel hybrid, black scales, gold trim, flowing mane-like fins, smoke wisps, glowing red crown jewel
+the_dreamer         | otherworldly fish, constantly shifting pastel colors, half-asleep expression, dreaming aura, reality bending around it
+abyss_guardian      | armored deep sea behemoth fish, covered in barnacle-like rune plates, one massive glowing eye, defensive posture
+forgotten_titan     | ancient titanic fish, crumbling stone-like scales, moss growing on body, glowing ancient runes, pre-history feel
+eclipse_sovereign   | black and gold regal fish, crown-like dorsal fin, solar eclipse halo behind it, commanding presence, gold trim
+
+
+================================================================================
+  FISH — MYTHIC TIER  (red/crimson border/label in UI)
+  Style note: cosmic horror meets beautiful. Beyond natural. Unique silhouettes.
+================================================================================
+
+the_nameless    | incomprehensible fish-like entity, shifting void body, multiple eyes, tentacle fins, eldritch glow, red and black
+abyss_sovereign | titanic black whale-like creature, white geometric eye pattern, void cracks in body leaking light, biblical scale
+world_devourer  | planet-scale cosmic fish silhouette, stars orbiting it, consuming void energy, ancient beyond time
+the_first_fish  | primordial golden fish, genesis light emanating, origin of all fish, simple but radiating divine energy, pure gold
+shard_herald    | crystalline fish entity, body made of jagged glowing shards, prismatic light rays, fractured reality aura, crimson-white
+the_echo        | ghostly translucent fish silhouette, faint echo-ripple effect radiating outward, memories leaking, silver-white void glow
+void_patriarch  | ancient void patriarch fish, patriarch of all void creatures, massive silhouette with void crown, deep purple-black, all-seeing eye
+
+
+================================================================================
+  FISH — EPIC TIER (SHATTERED SHOAL)  (Shattered Shoal zone exclusives)
+  Style note: jagged, crystalline, broken-world aesthetic. Coral and shard motifs.
+================================================================================
+
+coral_titan     | enormous coral-encrusted fish, living coral growing over armored body, vibrant orange and purple coral, ancient reef warrior
+
+
+================================================================================
+  FISH — LEGENDARY TIER (NEW ZONES)  (Shattered Shoal and Aether Depths exclusives)
+  Style note: transcendent, otherworldly. These feel like they shouldn't exist.
+================================================================================
+
+shard_serpent       | long crystal serpent fish, body made of interlocked translucent shards, prismatic rainbow light, jagged elegant design
+prismatic_ray       | enormous manta ray made of shifting prismatic crystal, every movement scatters rainbow light, majestic and ancient
+aether_leviathan    | massive sea beast wrapped in aether energy, turquoise-gold glowing veins across dark body, celestial whale silhouette
+celestial_marlin    | star-forged marlin, body traced with constellation patterns, glowing star-map across scales, trailing stardust, silver-blue
+
+
+================================================================================
+  RODS
+================================================================================
+
+rod_driftwood   | worn wooden fishing rod, rough texture, simple cork handle, frayed tip, weathered look, basic and humble
+rod_iron        | solid iron fishing rod, dark metal, simple grip, reinforced guides, industrial feel
+rod_reinforced  | dark steel fishing rod, riveted metal bands along shaft, padded grip, sturdy solid look
+rod_shadow      | sleek black fishing rod, purple shadow energy wisps, faint glow at tip, mysterious shadow material
+rod_enchanted   | glowing blue fishing rod, magical runes etched along shaft, arcane energy tip, enchanted gem at base
+rod_void         | deep void-black rod, stars visible inside material, reality-distortion glow, purple void energy, premium
+rod_anglers_legacy | golden ornate fishing rod, intricate scrollwork, masterwork craftsmanship, warm golden glow, legendary
+
+
+================================================================================
+  REELS
+================================================================================
+
+reel_basic      | simple grey fishing reel, mechanical gears visible, plain handle, utilitarian design
+reel_fast       | silver lightweight fishing reel, streamlined design, speed lines aesthetic, polished metal
+reel_precision  | dark blue precision fishing reel, fine adjustment knobs, optical crosshair marking, technical
+reel_enchanted  | glowing blue reel, magical gears inside, arcane rotation symbols, enchanted spinning energy
+reel_void       | void-black reel, purple energy swirling inside, anti-gravity effect, stars inside housing
+
+
+================================================================================
+  FISHING LINES
+================================================================================
+
+line_thin       | thin simple white fishing line spool, basic nylon, small plastic spool holder
+line_braided    | green braided fishing line on spool, multi-strand weave visible, stronger construction
+line_heavy      | thick dark brown heavy-duty line spool, reinforced look, industrial grade
+line_void_weave | dark purple woven line spool, void material, glowing thread interwoven, semi-translucent
+line_unbreakable| pure white glowing line spool, divine material, light emanating from threads, unbreakable aura
+
+
+================================================================================
+  HOOKS
+================================================================================
+
+hook_basic      | simple silver fish hook, standard j-shape, plain metal, nothing fancy
+hook_sharp      | dark grey sharper fish hook, finely honed point, precision grind visible on tip
+hook_barbed     | red-tipped barbed hook, multiple barbs along shank, aggressive design, menacing
+hook_enchanted  | glowing blue magical fish hook, arcane runes on shank, magic energy at tip
+hook_void       | pure void black fish hook, shadow energy, small void rift forming at tip, otherworldly
+
+
+================================================================================
+  TACKLE BOXES
+================================================================================
+
+tackle_basic    | plain green plastic tackle box, latched shut, simple rectangular design
+tackle_angler   | brown leather tackle box, brass clasps, more refined, organized look
+tackle_expert   | dark blue professional tackle box, multiple compartments visible, expert gear
+tackle_shadow   | dark shadowy tackle box, shadow material, purple trim, slightly floating, mysterious
+tackle_void     | void-black tackle box, stars inside material, reality-warping edges, premium tier
+
+
+================================================================================
+  VESTS
+================================================================================
+
+vest_basic      | simple tan fishing vest, multiple pockets, basic design, common fisherman look
+vest_angler     | olive green fishing vest, many pockets, quality stitching, experienced look
+vest_expert     | dark grey expert fishing vest, technical fabrics, waterproof look, professional
+vest_shadow     | dark navy shadow-material vest, purple trim, shadow energy seeping from pockets
+vest_void       | void-black vest, galaxy pattern in fabric, stars visible in material, premium
+
+
+================================================================================
+  BOATS
+================================================================================
+
+boat_rowboat    | small simple wooden rowboat, two oars resting inside, plain brown wood, humble
+boat_vessel     | medium white fishing vessel, motor at back, fishing poles mounted, professional
+boat_shadow_galleon | dark imposing fishing galleon, shadow sails, purple energy, void material hull, legendary
+
+
+================================================================================
+  BAITS (consumable items)
+================================================================================
+
+bait_earthworm  | simple brown earthworm coiled, dirt particles, basic and natural, on small leaf
+bait_grub       | white larval grub, segmented body, curled pose, slightly plump, natural colors
+bait_cricket    | dark brown cricket, detailed legs, antennae visible, natural pose
+bait_glowworm   | bioluminescent blue-green glowing worm, light emanating, cave-worm aesthetic
+bait_spirit_lure| ghostly white fishing lure, ethereal glow, spirit trails, small treble hook visible
+bait_dreamworm  | iridescent pastel worm, shifting colors, dreamy glow, sparkle particles around it
+bait_void_fragment | jagged black fragment, void cracks leaking purple energy, dangerous look, crystalline
+bait_mythic_lure| golden divine fishing lure, brilliant glow, masterwork details, rune engravings, legendary
+
+
+================================================================================
+  LURES (reusable, slotted items)
+================================================================================
+
+lure_golden_spinner | spinning gold metallic lure, reflective surfaces, gold coin aesthetic, shiny
+lure_xp_orb         | glowing blue-green floating orb, XP bar visible inside, experience energy, magical
+lure_lucky_charm    | small golden four-leaf clover charm, horseshoe overlay, luck sparks, warm glow
+lure_frenzy         | chaotic red and orange spinning lure, frenzy energy, aggressive motion blur effect
+
+
+================================================================================
+  CRAFTING MATERIALS
+================================================================================
+
+mat_fish_oil        | small glass bottle of golden fish oil, liquid inside, cork stopper, simple label
+mat_smooth_scale    | iridescent silver fish scale, smooth and round, subtle rainbow sheen
+mat_crystal_scale   | blue crystal fish scale, gem-like, light refracting through, precious material
+mat_void_scale      | dark purple void fish scale, void energy leaking, ominous crackling edges
+mat_void_essence    | swirling dark purple essence in a vial, void energy contained, dangerous beauty
+mat_primordial_essence | blinding white-gold essence in ornate vial, creation energy, ancient power, divine
+
+
+================================================================================
+  CONSUMABLE BUFFS / POTIONS
+================================================================================
+
+buff_fishers_flask      | green potion flask with fish symbol, energy bubbles inside, cork top, simple
+buff_golden_maggot      | small golden glowing maggot, coin sparkles around it, tiny but precious
+buff_lucky_charm_bait   | shimmering rainbow bait ball, luck stars orbiting it, magical
+buff_protection_scroll  | small rolled scroll with wax seal, faint protection glyph, beige paper
+
+
+================================================================================
+  UI / LOCATION ICONS
+  (smaller, used as zone thumbnails or headers)
+================================================================================
+
+zone_novice_pond    | peaceful small circular pond, lily pads, calm water ripples, sunny, pixel art overhead icon
+zone_river_delta    | flowing river meeting sea, branching waterways, birds, delta map icon
+zone_shallow_reef   | colorful coral reef in shallow clear water, tropical fish visible, bright
+zone_nqsc_reservoir | shadowy underground reservoir, shadow energy in water, dark cave walls, eerie glow
+zone_coastal_cliffs | dramatic rocky cliffs meeting stormy sea, waves crashing, grey atmosphere
+zone_storm_bay      | dark stormy bay, lightning striking water, large waves, dramatic clouds
+zone_dreamscape_lake| surreal floating lake, upside-down reflection, pastel dream colors, night sky
+zone_ancient_river  | ancient stone-banked river, ruins, overgrown, mist, golden age feel
+zone_forgotten_shore| desolate forgotten shoreline, crumbling ruins, eerie calm, ancient feel
+zone_abyssal_trench | deep ocean trench, pitch black with bioluminescent creatures, abyss view
+zone_void_rift      | tear in reality forming a rift over dark water, void energy, purple crackling
+zone_nameless_deep      | unknowable void ocean, no bottom visible, stars underwater, pre-reality
+zone_shattered_shoal    | shattered seabed of broken crystal and coral, jagged glowing fragments, fractured underwater landscape, teal-prismatic
+zone_aether_depths      | infinite aetheric deep sea, glowing gold-turquoise currents, celestial light shafts, stars visible through the water
+
+
+================================================================================
+  RARITY GEM ICONS
+  (small indicators used in inventory/codex)
+================================================================================
+
+gem_common      | small pale grey gem, simple cut, matte surface, humble stone
+gem_uncommon    | small green gem, cleaner cut, slight shine, emerald-like
+gem_rare        | small blue sapphire gem, sparkle, good cut, clear shine
+gem_epic        | small purple amethyst gem, glowing edges, magical shimmer
+gem_legendary   | small gold gem, brilliant cut, warm glow, divine quality
+gem_mythic      | small crimson-black gem, reality crackling around edges, immense power contained
+
+
+================================================================================
+  MISC UI ICONS
+================================================================================
+
+icon_energy     | lightning bolt in a circle, glowing blue-yellow, energy meter icon
+icon_hot_streak | stylized flame, orange-red gradient in pixels, 3 small stacked flames
+icon_cold_streak| small blue icicle, frost particles, cold blue tone
+icon_codex      | old fish compendium book, slightly open, fish illustration on cover, worn leather
+icon_tournament | gold trophy with fish on top, laurel wreath, competition icon
+icon_cast       | fishing line arc in the air, hook at end, motion captured in pixel art
+icon_new_species| star burst with small fish silhouette, discovery feeling, gold and white
+icon_bounty     | wanted poster style icon, fish silhouette in crosshair, gold coin reward shown, bounty hunter aesthetic, warm sepia-gold
+
+
+================================================================================
+  ACHIEVEMENT BADGES
+  (32x32 icons, still pixel art)
+================================================================================
+
+badge_first_cast        | simple hook and line crossed, beginner badge, silver
+badge_century_catcher   | number 100 in fish scale texture, celebratory
+badge_rare_hunter       | blue gem with crosshair, hunter aesthetic
+badge_epic_discovery    | purple swirl with exclamation, discovery feel
+badge_legendary_angler  | gold fish crown, prestigious
+badge_void_walker       | void rift with figure inside, elite
+badge_speed_demon       | fishing rod with motion blur, fast casting
+badge_big_game          | large fish silhouette towering over tiny fisher, scale emphasis
+badge_server_record     | trophy with server icon, prestige
+badge_full_codex        | completed book with gold star, completionist
+badge_tournament_winner | champion crown with fishing hook, competitive
+badge_hot_streak_max    | 5 stacked flames, streak achievement
+badge_night_fisher      | crescent moon with fishing line, nocturnal
+badge_storm_chaser      | lightning bolt with fishing rod, brave
+badge_prestige          | roman numeral with prestige star, progression
+badge_boss_slayer       | slain monster skull with a fishing hook through it, victorious, dark and bold
+badge_shattered         | jagged crystal shard in a badge frame, prismatic light, Shattered Shoal explorer
+badge_aether_touched    | aetheric light burst behind a fish silhouette, celestial gold-turquoise, Aether Depths badge
+
+
+================================================================================
+  TITLES (small banner/badge style, 96x24 or similar horizontal)
+================================================================================
+
+title_apprentice_angler | muted blue banner, simple text space, beginner feel
+title_veteran_fisher    | green banner, worn texture, experienced feel
+title_master_angler     | purple banner, ornate border, prestigious
+title_shadow_fisher     | dark banner, purple glow, shadow energy
+title_void_walker       | black banner, void energy edges, elite
+title_the_first         | radiant gold banner, divine glow, ultimate prestige
+title_dream_drifter     | ethereal pastel banner, drifting dream wisps, soft purple-blue, legacy prestige feel
+title_abyssal_chosen    | deep black banner, abyssal cracks leaking teal light, chosen-one aura, legacy elite
+title_depths_walker     | dark teal banner, depth pressure ripples, ocean-floor aesthetic, level 50 milestone
+title_voidtouched       | dark violet banner, void tendrils at edges, faint star dust, touched-by-the-void feel, level 75 milestone
+
+
+================================================================================
+  NOTES FOR GENERATION
+================================================================================
+
+STYLE CONSISTENCY TIPS:
+- Use the same pixel art model/LoRA for ALL sprites
+- Lock your seed for the base style then vary per item
+- Generate fish at 64x64 natively — do NOT generate at 512x512 then downscale,
+  it won't look like pixel art. Use a true pixel art model.
+- Keep the same light source direction (top-left) for all items
+
+RECOMMENDED PIXEL ART MODELS (Stable Diffusion):
+- "Pixel Art" LoRA on Civitai (search: PixelArtRedmond)
+- "Pixhell" checkpoint
+- "PixelArt XL" for SDXL users
+
+GENERATION ORDER RECOMMENDATION:
+1. Generate all 6 rarity gem icons first — establishes color palette
+2. Generate Common fish (15) — establishes base style
+3. Work up through rarities
+4. Generate gear after fish (reference the established style)
+5. Generate UI icons last
+
+BATCH WORKFLOW (Stable Diffusion Automatic1111):
+- Use the "Batch from txt" feature under img2img or txt2img
+- Create a prompts.txt file with one prompt per line (base prefix + item prompt)
+- Set fixed size 64x64, fixed seed for style, vary subseed for each item
+- Enable "Save to directory" with item name as filename
+
+TOTAL SPRITE COUNT:
+  Fish species:     68  (+8 new zone fish)
+  Rods:              7
+  Reels:             5
+  Lines:             5
+  Hooks:             5
+  Tackle boxes:      5
+  Vests:             5
+  Boats:             3
+  Baits:             8
+  Lures:             4
+  Crafting mats:     6
+  Consumables:       4
+  Zone icons:       14  (+2 new zones)
+  Rarity gems:       6
+  Misc UI icons:     8  (+icon_bounty)
+  Achievement badges:18  (+badge_boss_slayer, badge_shattered, badge_aether_touched)
+  Title banners:    10  (+dream_drifter, abyssal_chosen, depths_walker, voidtouched)
+  ─────────────────────
+  TOTAL:           181 sprites  (+18 new)
