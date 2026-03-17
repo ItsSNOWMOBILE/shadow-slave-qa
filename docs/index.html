@@ -14,7 +14,6 @@
     :root {
       --bg:           #07070f;
       --surface:      #0d0d1e;
-      --surface-2:    #121228;
       --border:       rgba(91, 33, 182, 0.2);
       --border-hover: rgba(139, 92, 246, 0.45);
       --accent:       #6d28d9;
@@ -25,6 +24,8 @@
       --text-muted:   #7e7aa0;
       --text-dim:     #353350;
       --radius:       10px;
+      --content-max:  1200px;
+      --side-w:       210px;
     }
 
     /* ── Reset ───────────────────────────────────────────── */
@@ -35,26 +36,27 @@
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1.7;
       min-height: 100vh;
     }
 
-    /* ── Nav ─────────────────────────────────────────────── */
-    nav {
+    /* ── Top nav (tablet + mobile only) ─────────────────── */
+    .top-nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 7, 15, 0.85);
+      background: rgba(7, 7, 15, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
+      display: none; /* shown below 1024px */
     }
 
-    .nav-inner {
-      max-width: 860px;
+    .top-nav-inner {
+      max-width: var(--content-max);
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -79,7 +81,6 @@
       scrollbar-width: none;
     }
     .nav-links::-webkit-scrollbar { display: none; }
-
     .nav-links a {
       flex-shrink: 0;
       color: var(--text-muted);
@@ -91,32 +92,26 @@
       border-radius: 999px;
       transition: color 0.15s, background 0.15s;
     }
-    .nav-links a:hover {
-      color: var(--text);
-      background: var(--glow);
-    }
+    .nav-links a:hover { color: var(--text); background: var(--glow); }
 
     /* ── Hero ────────────────────────────────────────────── */
     .hero {
       position: relative;
       text-align: center;
-      padding: 6rem 2rem 5rem;
+      padding: clamp(4rem, 8vw, 7rem) 2rem clamp(3.5rem, 7vw, 6rem);
       overflow: hidden;
     }
-
-    /* top glow */
     .hero::before {
       content: '';
       position: absolute;
       top: -60px; left: 50%;
       transform: translateX(-50%);
-      width: 700px;
-      height: 500px;
-      background: radial-gradient(ellipse at 50% 0%, rgba(109, 40, 217, 0.2) 0%, transparent 65%);
+      width: 900px;
+      height: 560px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(109,40,217,0.22) 0%, transparent 65%);
       pointer-events: none;
     }
 
-    /* thin decorative line above title */
     .hero-rule {
       display: block;
       width: 40px;
@@ -125,7 +120,6 @@
       margin: 0 auto 1.8rem;
       border-radius: 999px;
     }
-
     .hero-eyebrow {
       display: block;
       font-size: 0.68rem;
@@ -135,10 +129,9 @@
       color: var(--accent-bright);
       margin-bottom: 1.1rem;
     }
-
     .hero h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(2.2rem, 5.5vw, 3.7rem);
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
       font-weight: 700;
       line-height: 1.1;
       background: linear-gradient(145deg, #ede9fe 0%, #a78bfa 50%, #7c3aed 100%);
@@ -147,16 +140,14 @@
       background-clip: text;
       margin-bottom: 1.2rem;
     }
-
     .hero-sub {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
       font-weight: 300;
-      max-width: 440px;
+      max-width: 520px;
       margin: 0 auto 2.5rem;
       line-height: 1.6;
     }
-
     .hero-cta {
       display: inline-flex;
       align-items: center;
@@ -164,51 +155,93 @@
       background: var(--accent-mid);
       color: #fff;
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: clamp(0.82rem, 1.2vw, 0.92rem);
       font-weight: 600;
       letter-spacing: 0.02em;
-      padding: 0.65rem 1.6rem;
+      padding: 0.7rem 1.7rem;
       border-radius: 999px;
-      box-shadow: 0 0 32px rgba(109, 40, 217, 0.38);
+      box-shadow: 0 0 32px rgba(109,40,217,0.38);
       transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
     }
     .hero-cta:hover {
       background: var(--accent-bright);
       transform: translateY(-2px);
-      box-shadow: 0 8px 36px rgba(109, 40, 217, 0.55);
+      box-shadow: 0 8px 36px rgba(109,40,217,0.55);
     }
     .hero-cta svg { opacity: 0.85; }
 
-    /* ── Main layout ─────────────────────────────────────── */
-    main {
-      max-width: 860px;
+    /* ── Page layout ─────────────────────────────────────── */
+    .page-body {
+      max-width: var(--content-max);
       margin: 0 auto;
-      padding: 1rem 2rem 8rem;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: var(--side-w) 1fr;
+      gap: 3rem;
+      align-items: start;
     }
 
-    /* ── Section ─────────────────────────────────────────── */
-    .section {
-      margin-bottom: 3rem;
+    /* ── Sidebar (desktop only) ──────────────────────────── */
+    .sidebar {
+      position: sticky;
+      top: 2rem;
     }
+
+    .sidebar-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .sidebar-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-nav a:hover {
+      color: var(--text);
+      background: var(--glow);
+      border-left-color: var(--accent-bright);
+    }
+
+    /* ── Main content ────────────────────────────────────── */
+    main { min-width: 0; }
+
+    /* ── Section ─────────────────────────────────────────── */
+    .section { margin-bottom: 3rem; }
 
     .section-header {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1rem;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
     }
-
-    /* the colored tick left of the label */
     .section-header::before {
       content: '';
       display: block;
       width: 3px;
-      height: 1.1rem;
+      height: 1rem;
       background: linear-gradient(180deg, var(--accent-bright), var(--accent));
       border-radius: 999px;
       flex-shrink: 0;
     }
-
     .section-header h2 {
       font-size: 0.7rem;
       font-weight: 600;
@@ -217,7 +250,6 @@
       color: var(--text-muted);
     }
 
-    /* thin rule after header */
     .section-rule {
       height: 1px;
       background: var(--border);
@@ -238,12 +270,10 @@
       overflow: hidden;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .qa-item:hover {
-      border-color: rgba(124, 58, 237, 0.35);
-    }
+    .qa-item:hover { border-color: rgba(124,58,237,0.35); }
     .qa-item.open {
-      border-color: rgba(124, 58, 237, 0.5);
-      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+      border-color: rgba(124,58,237,0.5);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
     }
 
     .qa-btn {
@@ -256,13 +286,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.2rem;
-      padding: 1rem 1.15rem;
+      padding: 1rem 1.2rem;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.91rem;
+      font-size: clamp(0.88rem, 1.2vw, 0.95rem);
       font-weight: 500;
       line-height: 1.45;
       transition: color 0.15s;
+      -webkit-tap-highlight-color: transparent;
     }
     .qa-btn:hover { color: #fff; }
     .qa-item.open .qa-btn { color: #fff; }
@@ -282,29 +313,26 @@
       overflow: hidden;
       transition: max-height 0.32s ease;
     }
-
     .qa-body-inner {
-      padding: 0.9rem 1.15rem 1.15rem;
+      padding: 0.9rem 1.2rem 1.2rem;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.89rem;
+      font-size: clamp(0.86rem, 1.1vw, 0.92rem);
       line-height: 1.82;
     }
-
     .qa-body-inner strong {
       color: var(--text);
       font-weight: 600;
     }
-
     .qa-body-inner a {
       color: var(--accent-bright);
       text-decoration: none;
-      border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+      border-bottom: 1px solid rgba(167,139,250,0.3);
       transition: border-color 0.15s, color 0.15s;
     }
     .qa-body-inner a:hover {
       color: #fff;
-      border-color: rgba(167, 139, 250, 0.7);
+      border-color: rgba(167,139,250,0.7);
     }
 
     /* ── Footer ──────────────────────────────────────────── */
@@ -313,31 +341,46 @@
       padding: 2rem 2rem 2.5rem;
       border-top: 1px solid var(--border);
       color: var(--text-dim);
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       letter-spacing: 0.02em;
     }
-    footer a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
+    footer a { color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
     footer a:hover { color: var(--text); }
 
-    /* ── Responsive ──────────────────────────────────────── */
+    /* ── Wide screens: sidebar visible, top-nav hidden ───── */
+    @media (min-width: 1024px) {
+      .top-nav { display: none; }
+      .page-body { padding-top: 2.5rem; }
+    }
+
+    /* ── Tablet: hide sidebar, show top-nav ──────────────── */
+    @media (max-width: 1023px) {
+      .top-nav { display: block; }
+      .sidebar { display: none; }
+      .page-body {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 1.5rem 1.5rem 5rem;
+      }
+    }
+
+    /* ── Mobile ──────────────────────────────────────────── */
     @media (max-width: 600px) {
-      .nav-brand { display: none; }
-      .hero { padding: 4rem 1.25rem 3.5rem; }
-      main { padding: 1rem 1.25rem 6rem; }
-      .qa-btn { font-size: 0.86rem; padding: 0.9rem 1rem; }
-      .qa-body-inner { font-size: 0.86rem; padding: 0.85rem 1rem 1rem; }
+      .hero { padding: 3.5rem 1.25rem 3rem; }
+      .hero::before { width: 100vw; }
+      .top-nav-inner { padding: 0 1rem; }
+      .page-body { padding: 1.25rem 1rem 4rem; }
+      .qa-btn { padding: 0.9rem 1rem; min-height: 48px; }
+      .qa-body-inner { padding: 0.85rem 1rem 1rem; }
+      .section { margin-bottom: 2.25rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── Nav ─────────────────────────────────────────────── -->
-<nav>
-  <div class="nav-inner">
+<!-- ── Top nav (tablet + mobile) ────────────────────────── -->
+<nav class="top-nav">
+  <div class="top-nav-inner">
     <a class="nav-brand" href="#">Aethon Books</a>
     <div class="nav-links">
       <a href="#release">Release</a>
@@ -362,284 +405,273 @@
   </a>
 </header>
 
-<!-- ── Main ────────────────────────────────────────────── -->
-<main>
+<!-- ── Page body: sidebar + content ─────────────────────── -->
+<div class="page-body">
 
-  <!-- Release & Availability -->
-  <section class="section" id="release">
-    <div class="section-header"><h2>Release &amp; Availability</h2></div>
-    <div class="section-rule"></div>
-    <div class="qa-list">
+  <!-- Sidebar (desktop only) -->
+  <aside class="sidebar">
+    <a class="sidebar-brand" href="#">Aethon Books</a>
+    <nav class="sidebar-nav">
+      <a href="#release">Release &amp; Availability</a>
+      <a href="#preorders">Preorders &amp; Support</a>
+      <a href="#content">Book Content &amp; Quality</a>
+      <a href="#volumes">Volumes &amp; Pricing</a>
+      <a href="#special">Special Editions &amp; Events</a>
+      <a href="#other">Translations &amp; More</a>
+    </nav>
+  </aside>
 
-      <div class="qa-item">
-        <button class="qa-btn">
-          When is the release date?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          <strong>October 6, 2026</strong> is the official release date and preorders can be made up until that date!
-        </div></div>
+  <!-- Main content -->
+  <main>
+
+    <section class="section" id="release">
+      <div class="section-header"><h2>Release &amp; Availability</h2></div>
+      <div class="section-rule"></div>
+      <div class="qa-list">
+
+        <div class="qa-item">
+          <button class="qa-btn">When is the release date?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            <strong>October 6, 2026</strong> is the official release date and preorders can be made up until that date!
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Where will it ship and/or be available?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            The simple answer is that it will be available wherever <strong>Amazon</strong> can ship, as they have the most global reach of any of the retailers our distributor (<strong>Simon &amp; Schuster</strong>) sells to. It may also eventually get picked up by wholesalers in other territories outside of North America, but we have no direct control or really ability to influence that outcome. Becoming a massive bestseller is always the best first step though. Worldwide shelves are beyond our control. <strong>Simon &amp; Schuster</strong> is based out of North America and we only have certain rights in our deal concerning how we can distribute which I can't disclose.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will Aethon sell on Canadian Shelves?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Yes, all of <strong>North America</strong>. <strong>Indigo</strong>, for instance, carries and sells all Simon &amp; Schuster distributed titles and is Canada's largest book retailer.
+          </div></div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="qa-item">
-        <button class="qa-btn">
-          Where will it ship and/or be available?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          The simple answer is that it will be available wherever <strong>Amazon</strong> can ship, as they have the most global reach of any of the retailers our distributor (<strong>Simon &amp; Schuster</strong>) sells to. It may also eventually get picked up by wholesalers in other territories outside of North America, but we have no direct control or really ability to influence that outcome. Becoming a massive bestseller is always the best first step though. Worldwide shelves are beyond our control. <strong>Simon &amp; Schuster</strong> is based out of North America and we only have certain rights in our deal concerning how we can distribute which I can't disclose.
-        </div></div>
+    <section class="section" id="preorders">
+      <div class="section-header"><h2>Preorders &amp; Supporting the Release</h2></div>
+      <div class="section-rule"></div>
+      <div class="qa-list">
+
+        <div class="qa-item">
+          <button class="qa-btn">How can I best help the Release?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Preorders. In general, preorders get stores excited to take risks on new titles and authors and place bulk orders for stocking shelves. Placing a preorder is most valuable through <strong>Barnes &amp; Noble</strong> if you live in North America or <strong>Amazon</strong> if outside of North America. And of course, sharing the sales link wherever you can also helps get the word out!
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Is there any sort of presale/sale target to achieve for Volume 1 that would guarantee the publishing of subsequent physical volumes of Shadow Slave?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            There is no exact target, but the better it performs the more we'll be able to push through the entire series. We want to and plan to publish as many books as possible. Hardcovers in retail are wildly expensive, especially editions with all the bells and whistles, but we believe this series has legs.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will there be alternative covers for the Book?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            It's possible. If the preorder buzz is high enough, some retailers out there sometimes like to do a special limited run of a certain cover, like with comics.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">If I pre-ordered the book before the cover was updated, will I receive the new cover?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            It isn't formatted yet or printed yet, so don't worry. Everyone will get the same final edition when it get's printed later this year! Even the listed page count on retailers is just an estimate at this time.
+          </div></div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will Aethon sell on Canadian Shelves?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Yes, all of <strong>North America</strong>. <strong>Indigo</strong>, for instance, carries and sells all Simon &amp; Schuster distributed titles and is Canada's largest book retailer.
-        </div></div>
+    <section class="section" id="content">
+      <div class="section-header"><h2>Book Content &amp; Quality</h2></div>
+      <div class="section-rule"></div>
+      <div class="qa-list">
+
+        <div class="qa-item">
+          <button class="qa-btn">Will Aethon be editing shadow slave for any spelling mistakes or improved prose?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Each volume will go through professional copy edits and stages of proofing. Beyond that, the author is passionate about his prose / style and neither us nor Guiltythree have any desire to alter that.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Why did the cover artist for the first book decide to put sunny with weavers mask on? when the mask isn't seen until volume 2?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            The mask is the most iconic image from the series. Both us and Guilty felt it was crucial to include. It's important to remember that in the end covers exist to sell books, and beyond wanting the existing SS fans to love this, we need it to appeal to the random shoppers out there. We always consult with <strong>Barnes &amp; Noble</strong>, our distributor, and other retailers on if they like covers (as in the end THEY decide to purchase copies for shelves) and the big retailers are drooling over every aspect of this cover. Their words, not ours. When they react like that, we never like to make any major changes to art and just spruce it up a bit. The feeling out there in the industry is that this will pop on shelves. The feedback is already overwhelmingly positive from retailers. It all feeds to our ultimate goal of making <strong>Guiltythree</strong> a household name and getting the most sales as possible. As an example, <strong>Publishers Weekly</strong>, the premier publishing industry magazine in the US, already ran <a href="https://www.publishersweekly.com/pw/newsbrief/index.html?record=5788" target="_blank" rel="noopener">this article</a> about the release. They NEVER do this.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will Aethon add illustrations throughout the Novel?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Illustrations are not in our plans here, as this is for the retail hardcover market and not a limited run collector's edition or light novel. But this is a <strong>VERY high quality print</strong>. There will be <strong>custom chapter headers and end pages</strong>, <strong>illustrated dust jacket</strong>, <strong>sprayed edges</strong>, <strong>foil-stamped spine and case wrap</strong>, etc. Plus, there will be plenty of art in the webcomic!
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will there be maps of cities or/and dream realm inside the book?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Not in the first volume at least. The author does not want one included as it's supposed to be unknown, mysterious, and frightening, so a map would go against that purpose.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will the spine of the books have an artwork that connects between all the volumes?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            We haven't yet designed the sequel covers, but our goal with a series like this is always something that looks great in a group. What we've done for the Hardcovers of <strong>He Who Fights with Monsters</strong> coming out is a good example. We can't say they will be continuous, but they'll all feel like they belong together.
+          </div></div>
+        </div>
+
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section class="section" id="volumes">
+      <div class="section-header"><h2>Volumes &amp; Pricing</h2></div>
+      <div class="section-rule"></div>
+      <div class="qa-list">
 
-  <!-- Preorders -->
-  <section class="section" id="preorders">
-    <div class="section-header"><h2>Preorders &amp; Supporting the Release</h2></div>
-    <div class="section-rule"></div>
-    <div class="qa-list">
+        <div class="qa-item">
+          <button class="qa-btn">When are the subsequent volumes coming?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Our aim for <strong>Volume 2</strong> is around <strong>4–6 months</strong> after Volume 1! Essentially, the next retail sales season. Then the same for Volume 3, 4, etc.
+          </div></div>
+        </div>
 
-      <div class="qa-item">
-        <button class="qa-btn">
-          How can I best help the Release?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Preorders. In general, preorders get stores excited to take risks on new titles and authors and place bulk orders for stocking shelves. Placing a preorder is most valuable through <strong>Barnes &amp; Noble</strong> if you live in North America or <strong>Amazon</strong> if outside of North America. And of course, sharing the sales link wherever you can also helps get the word out!
-        </div></div>
+        <div class="qa-item">
+          <button class="qa-btn">Will there be 1 volume per physical book? Or will you be splitting the volumes up?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            It is our aim, but certain volumes as written have to be split in order to make printing possible. Beyond the costs of printing a book that is too long, shelf space is limited and that makes it tougher for stores to be willing to take a risk on order copies for their shelves. Our goal is to give the author the best opportunity to sell the most copies.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will there be a paperback release after the hardcover comes out?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Yes, usually PB follows by around <strong>9–12 months</strong>, as hardcover is the premier edition.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will the price of each volume stay 30 dollars USD or will it change depending on the amount of chapters?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            They should all be beween <strong>$30–$40 USD</strong>, depending on length.
+          </div></div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="qa-item">
-        <button class="qa-btn">
-          Is there any sort of presale/sale target to achieve for Volume 1 that would guarantee the publishing of subsequent physical volumes of Shadow Slave?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          There is no exact target, but the better it performs the more we'll be able to push through the entire series. We want to and plan to publish as many books as possible. Hardcovers in retail are wildly expensive, especially editions with all the bells and whistles, but we believe this series has legs.
-        </div></div>
+    <section class="section" id="special">
+      <div class="section-header"><h2>Special Editions &amp; Events</h2></div>
+      <div class="section-rule"></div>
+      <div class="qa-list">
+
+        <div class="qa-item">
+          <button class="qa-btn">Will there be any custom additions for Shadow Slave in the near future? For example, leather bound versions or additions like the "the beginning after the end" hard covers?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            That would typically be limited run deluxe special editions not intended for retail. We don't have the rights to those but can certainly look into it for the future! However, doing that right now would cannibalize sales from the retail edition, which is what can make SS a household name!
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Are any signed copies going be made available?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            That will be up to Guilty, but hopefully we can work something out!
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">Will there be any in-person signings?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            We are working with Webnovel to try and figure that out. It's up to Guilty and his ability to travel as well. We are hopeful that <strong>NYCC 2026</strong> might be possible.
+          </div></div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will there be alternative covers for the Book?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          It's possible. If the preorder buzz is high enough, some retailers out there sometimes like to do a special limited run of a certain cover, like with comics.
-        </div></div>
+    <section class="section" id="other">
+      <div class="section-header"><h2>Translations, Webcomic &amp; More</h2></div>
+      <div class="section-rule"></div>
+      <div class="qa-list">
+
+        <div class="qa-item">
+          <button class="qa-btn">Will it be translated into other languages?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            We only have the rights to <strong>English</strong>, so can't speak to any languages beyond that. Webnovel or Guilty would know those answers.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">When is the webcomic coming?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            Our aim is sometime in <strong>2026</strong>. Beyond that, I can't give any guarantees yet as we are doing everything in our power to make sure it's great and as well-received as Dungeon Crawler Carl's WEBTOON has been. That means getting the best possible art teams and scripters picked out, which takes the most time. Hopefully, we can start showing teasers in the next few months.
+          </div></div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-btn">What made you interested in publishing Shadow Slave?
+            <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="qa-body"><div class="qa-body-inner">
+            It's a beloved series in the genre space where we publish most. We also are doing the webcomic, and so, it just came together as being a perfect fit for our catalog. Not to mention how passionate many members of our teams are about the story.
+          </div></div>
+        </div>
+
       </div>
+    </section>
 
-      <div class="qa-item">
-        <button class="qa-btn">
-          If I pre-ordered the book before the cover was updated, will I receive the new cover?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          It isn't formatted yet or printed yet, so don't worry. Everyone will get the same final edition when it get's printed later this year! Even the listed page count on retailers is just an estimate at this time.
-        </div></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Book Content & Quality -->
-  <section class="section" id="content">
-    <div class="section-header"><h2>Book Content &amp; Quality</h2></div>
-    <div class="section-rule"></div>
-    <div class="qa-list">
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will Aethon be editing shadow slave for any spelling mistakes or improved prose?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Each volume will go through professional copy edits and stages of proofing. Beyond that, the author is passionate about his prose / style and neither us nor Guiltythree have any desire to alter that.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Why did the cover artist for the first book decide to put sunny with weavers mask on? when the mask isn't seen until volume 2?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          The mask is the most iconic image from the series. Both us and Guilty felt it was crucial to include. It's important to remember that in the end covers exist to sell books, and beyond wanting the existing SS fans to love this, we need it to appeal to the random shoppers out there. We always consult with <strong>Barnes &amp; Noble</strong>, our distributor, and other retailers on if they like covers (as in the end THEY decide to purchase copies for shelves) and the big retailers are drooling over every aspect of this cover. Their words, not ours. When they react like that, we never like to make any major changes to art and just spruce it up a bit. The feeling out there in the industry is that this will pop on shelves. The feedback is already overwhelmingly positive from retailers. It all feeds to our ultimate goal of making <strong>Guiltythree</strong> a household name and getting the most sales as possible. As an example, <strong>Publishers Weekly</strong>, the premier publishing industry magazine in the US, already ran <a href="https://www.publishersweekly.com/pw/newsbrief/index.html?record=5788" target="_blank" rel="noopener">this article</a> about the release. They NEVER do this.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will Aethon add illustrations throughout the Novel?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Illustrations are not in our plans here, as this is for the retail hardcover market and not a limited run collector's edition or light novel. But this is a <strong>VERY high quality print</strong>. There will be <strong>custom chapter headers and end pages</strong>, <strong>illustrated dust jacket</strong>, <strong>sprayed edges</strong>, <strong>foil-stamped spine and case wrap</strong>, etc. Plus, there will be plenty of art in the webcomic!
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will there be maps of cities or/and dream realm inside the book?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Not in the first volume at least. The author does not want one included as it's supposed to be unknown, mysterious, and frightening, so a map would go against that purpose.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will the spine of the books have an artwork that connects between all the volumes?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          We haven't yet designed the sequel covers, but our goal with a series like this is always something that looks great in a group. What we've done for the Hardcovers of <strong>He Who Fights with Monsters</strong> coming out is a good example. We can't say they will be continuous, but they'll all feel like they belong together.
-        </div></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Volumes & Pricing -->
-  <section class="section" id="volumes">
-    <div class="section-header"><h2>Volumes &amp; Pricing</h2></div>
-    <div class="section-rule"></div>
-    <div class="qa-list">
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          When are the subsequent volumes coming?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Our aim for <strong>Volume 2</strong> is around <strong>4–6 months</strong> after Volume 1! Essentially, the next retail sales season. Then the same for Volume 3, 4, etc.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will there be 1 volume per physical book? Or will you be splitting the volumes up?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          It is our aim, but certain volumes as written have to be split in order to make printing possible. Beyond the costs of printing a book that is too long, shelf space is limited and that makes it tougher for stores to be willing to take a risk on order copies for their shelves. Our goal is to give the author the best opportunity to sell the most copies.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will there be a paperback release after the hardcover comes out?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Yes, usually PB follows by around <strong>9–12 months</strong>, as hardcover is the premier edition.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will the price of each volume stay 30 dollars USD or will it change depending on the amount of chapters?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          They should all be beween <strong>$30–$40 USD</strong>, depending on length.
-        </div></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Special Editions & Events -->
-  <section class="section" id="special">
-    <div class="section-header"><h2>Special Editions &amp; Events</h2></div>
-    <div class="section-rule"></div>
-    <div class="qa-list">
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will there be any custom additions for Shadow Slave in the near future? For example, leather bound versions or additions like the "the beginning after the end" hard covers?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          That would typically be limited run deluxe special editions not intended for retail. We don't have the rights to those but can certainly look into it for the future! However, doing that right now would cannibalize sales from the retail edition, which is what can make SS a household name!
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Are any signed copies going be made available?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          That will be up to Guilty, but hopefully we can work something out!
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will there be any in-person signings?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          We are working with Webnovel to try and figure that out. It's up to Guilty and his ability to travel as well. We are hopeful that <strong>NYCC 2026</strong> might be possible.
-        </div></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Translations, Webcomic & More -->
-  <section class="section" id="other">
-    <div class="section-header"><h2>Translations, Webcomic &amp; More</h2></div>
-    <div class="section-rule"></div>
-    <div class="qa-list">
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          Will it be translated into other languages?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          We only have the rights to <strong>English</strong>, so can't speak to any languages beyond that. Webnovel or Guilty would know those answers.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          When is the webcomic coming?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          Our aim is sometime in <strong>2026</strong>. Beyond that, I can't give any guarantees yet as we are doing everything in our power to make sure it's great and as well-received as Dungeon Crawler Carl's WEBTOON has been. That means getting the best possible art teams and scripters picked out, which takes the most time. Hopefully, we can start showing teasers in the next few months.
-        </div></div>
-      </div>
-
-      <div class="qa-item">
-        <button class="qa-btn">
-          What made you interested in publishing Shadow Slave?
-          <svg class="chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="qa-body"><div class="qa-body-inner">
-          It's a beloved series in the genre space where we publish most. We also are doing the webcomic, and so, it just came together as being a perfect fit for our catalog. Not to mention how passionate many members of our teams are about the story.
-        </div></div>
-      </div>
-
-    </div>
-  </section>
-
-</main>
+  </main>
+</div>
 
 <!-- ── Footer ───────────────────────────────────────────── -->
 <footer>
