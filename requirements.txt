@@ -4,3 +4,7 @@ humanfriendly
 PyGithub
 pytest
 openpyxl
+playwright
+Pillow
+numpy
+asyncpraw>=7.0.0

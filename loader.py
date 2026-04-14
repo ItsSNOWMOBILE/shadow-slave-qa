@@ -38,15 +38,18 @@ ALLOWLIST = {
     "cogs.moderation.threadmanagement",
 
     # Community
+    "cogs.community.wager",
     "cogs.community.emojis",
     "cogs.community.fanart",
     "cogs.community.fanfic",
     "cogs.community.giveaway",
     "cogs.community.leaderboard",
     "cogs.community.mordret",
-    "cogs.community.quote",
     "cogs.community.reputation",
     "cogs.community.starboard",
+    "cogs.community.toni_eyes",
+    "cogs.community.april_fools",
+    "cogs.community.reddit_mirror.cog",
 
     # Entertainment
     "cogs.entertainment.blackjack",
@@ -68,7 +71,7 @@ ALLOWLIST = {
     "cogs.game.core.progression",
     "cogs.game.core.inventory",
     "cogs.game.core.echoes",
-    "cogs.game.core.nightmare",
+    # "cogs.game.core.nightmare",  # file does not exist yet
     "cogs.game.combat.pve",
     "cogs.game.combat.pvp",
 
@@ -85,7 +88,7 @@ ALLOWLIST = {
     "cogs.game.data.seeder",
 
     # Infrastructure
-    "cogs.infra.appsync_debug",
+    "cogs.infra.config_commands",
 }
 
 def _ensure_root_on_syspath():
