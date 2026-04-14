@@ -120,12 +120,48 @@ class RedditMirrorCog(commands.Cog):
     async def cog_load(self):
         await self.db.connect()
         await self.reddit.start()
-        # Register persistent view pattern for mod action buttons
-        self.bot.add_view(ModActionView(self, "__persist__"))
         self.poll_posts.start()
         self.poll_comments.start()
         self.poll_modmail.start()
         logger.info("RedditMirrorCog loaded — polling started")
+
+    # ── Persistent mod-action handler ────────────────────────────────────────
+    # ModActionView uses dynamic custom_ids (mirror:approve:<post_id>), so a
+    # single add_view(__persist__) won't match real IDs after restart.  Instead
+    # we listen for all component interactions and dispatch matching ones here.
+
+    @commands.Cog.listener("on_interaction")
+    async def _on_mod_action(self, interaction: Interaction):
+        if interaction.type != discord.InteractionType.component:
+            return
+        cid = interaction.data.get("custom_id", "")
+        if not cid.startswith("mirror:"):
+            return
+
+        parts = cid.split(":", 2)  # ["mirror", "approve"/"remove", "<post_id>"]
+        if len(parts) != 3:
+            return
+        action, post_id = parts[1], parts[2]
+        if action not in ("approve", "remove"):
+            return
+
+        if not await is_staff(interaction, quiet=True):
+            return
+
+        await interaction.response.defer(ephemeral=True)
+        try:
+            if action == "approve":
+                await self.reddit.approve_post(post_id)
+                await interaction.followup.send(
+                    f"Approved post `{post_id}` on Reddit.", ephemeral=True,
+                )
+            else:
+                await self.reddit.remove_post(post_id)
+                await interaction.followup.send(
+                    f"Removed post `{post_id}` on Reddit.", ephemeral=True,
+                )
+        except Exception as e:
+            await interaction.followup.send(f"Failed to {action}: {e}", ephemeral=True)
 
     async def cog_unload(self):
         self.poll_posts.cancel()
@@ -140,8 +176,7 @@ class RedditMirrorCog(commands.Cog):
         guild = self.bot.guilds[0] if self.bot.guilds else None
         if not guild:
             return None
-        from core.config import config as cfg
-        gid = cfg.get("guild_id", guild.id)
+        gid = config.get("guild_id", guild.id)
         ch_id = await GuildSettings.get_channel(gid, "reddit_forum")
         if not ch_id:
             return None
@@ -152,8 +187,7 @@ class RedditMirrorCog(commands.Cog):
         guild = self.bot.guilds[0] if self.bot.guilds else None
         if not guild:
             return None
-        from core.config import config as cfg
-        gid = cfg.get("guild_id", guild.id)
+        gid = config.get("guild_id", guild.id)
         ch_id = await GuildSettings.get_channel(gid, "reddit_modmail")
         if not ch_id:
             return None
@@ -316,9 +350,10 @@ class RedditMirrorCog(commands.Cog):
                     content = f"**u/{msg['author']}**:\n{msg['body'][:MAX_CONTENT]}"
                     try:
                         await thread.send(content=content)
+                        new_last_id = msg["id"]
                     except Exception:
                         logger.exception("Failed to send modmail message in thread")
-                    new_last_id = msg["id"]
+                        break  # stop here; retry this message next poll cycle
 
                 if new_last_id:
                     await self.db.upsert_modmail(convo["id"], thread.id, convo["subject"], new_last_id)
