@@ -2,7 +2,6 @@
 """SQLite database layer for Reddit ↔ Discord ID mapping."""
 
 import logging
-import time
 
 from core.database import DatabaseManager
 
